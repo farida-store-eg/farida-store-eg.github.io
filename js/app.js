@@ -7,7 +7,7 @@ function G(x){return x?T(x):''}
 function rtl(){return LANG=='ar'}
 function card(p){return '<a class="card" href="#/p/'+p.slug+'"><div class="im"><img loading="lazy" src="'+(p.image||img(p.slug))+'" alt="'+p.en+'"></div><div class="bd"><div class="br">'+p.brand+'</div><div class="nm">'+NM(p)+'</div><div class="pr">'+T('ميني 30 مل')+' · <b>'+M(P1)+'</b></div></div></a>'}
 function offer(){var items=['<b>'+T('العرض ساري 24 ساعة')+'</b>',NFOR(1,299),NFOR(2,550),NFOR(3,750),T('شحن سريع'),T('دفع عند الاستلام')];var one=items.map(function(x){return '<span>'+x+'</span><i>✦</i>'}).join('');$('#offer').innerHTML='<div class="mq"><div class="mt">'+one+one+one+one+'</div></div>'}
-var HERO=[['homme','حضورك <em>يسبقك</em>','برفانات أصلية بحجم ميني. اختار ريحتك وركّب باقتك.'],['libre','ريحتك <em>المفضلة</em> بحجم ميني','30 مل من الأصلي، تجرب وتغيّر براحتك.'],['bleu','جرّب أكتر <em>وادفع أقل</em>','باقات من 2 لحد 50 قطعة بسعر أوفر.'],['missdior','هدية <em>تليق</em> بيها','باقة 10 قطع فأكتر معاها هدية.']];
+var HERO=[['yumyum','ريحة <em>التريند</em>','Armaf Yum Yum، الأكثر طلبًا دلوقتي.'],['billie','غيّري <em>المعتاد</em>','Billie Eilish، فانيليا دافية بطابع مختلف.'],['labelle','أنوثة <em>جريئة</em>','La Belle Le Parfum، حضور لا يُنسى.'],['homme','حضورك <em>يسبقك</em>','برفانات أصلية بحجم ميني. اختار ريحتك وركّب باقتك.'],['libre','ريحتك <em>المفضلة</em> بحجم ميني','30 مل من الأصلي، تجرب وتغيّر براحتك.'],['bleu','جرّب أكتر <em>وادفع أقل</em>','باقات من 2 لحد 50 قطعة بسعر أوفر.'],['missdior','هدية <em>تليق</em> بيها','باقة 10 قطع فأكتر معاها هدية.']];
 function catName(id){return T(id=='all'?'الكل':id=='men'?'رجالي':id=='women'?'حريمي':'نيش')}
 function home(){
  var hs=HERO.map(function(h,i){return '<div class="slide'+(i?'':' on')+'"><img src="img/cut/'+h[0]+'.webp" alt=""><div class="kick">The Mini Collection</div><h1>'+T(h[1])+'</h1><p>'+T(h[2])+'</p><div><a class="btn" href="#shop">'+T('اكتشف المجموعة')+'</a></div></div>'}).join('');
@@ -22,7 +22,7 @@ function home(){
  var steps=[['اختار ريحتك','من الموقع أو ابعت لنا الأسماء على واتساب.'],['ابعت بياناتك','الاسم، العنوان، ورقم التليفون.'],['ادفع 50% عربون','العربون بيأكد الطلب. الباقي كاش عند الاستلام.']].map(function(s,i){return '<div class="step"><div class="no">'+(i+1)+'</div><div><b>'+T(s[0])+'</b><span>'+T(s[1])+'</span></div></div>'}).join('');
  var trust=[['أصلي 100%','برفانات أصلية بحجم ميني 30 مل.'],['الدفع كاش','50% عربون والباقي عند الاستلام.'],['باقات مرنة','من قطعة واحدة لحد 50 قطعة.'],['طلب سهل','كله على واتساب بدون تسجيل.']].map(function(s){return '<div class="tr"><b>'+T(s[0])+'</b><span>'+T(s[1])+'</span></div>'}).join('');
   var nx=rtl()?'›':'‹',pv=rtl()?'‹':'›';
- return builderH+'<div class="hero" id="hero">'+hs+'<div class="dots">'+HERO.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>'+
+ return '<div class="hero" id="hero">'+hs+'<div class="dots">'+HERO.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>'+builderH+
  '<section><div class="wrap"><div class="kick">Categories</div><h2>'+T('تسوق حسب القسم')+'</h2><div class="cats">'+cats+'</div></div></section>'+
 '<section class="lil"><div class="wrap"><div class="kick">Best Sellers</div><h2>'+T('الأكثر طلباً')+'</h2><div class="sub">'+T('اختيارات العملاء')+'</div><div class="car"><button class="cb p" data-d="1" aria-label="'+T('التالي')+'">'+nx+'</button><div class="scroller" id="bs">'+best+'</div><button class="cb n" data-d="-1" aria-label="'+T('السابق')+'">'+pv+'</button></div><div class="cprog"><i id="cp"></i></div></div></section>'+
  boxes+'<section id="shop"><div class="wrap"><div class="kick">The Collection</div><h2>'+T('كل الريحات')+'</h2><input class="search" id="q" placeholder="'+T('ابحث عن اسم أو ماركة')+'"><div class="chips" id="chips"></div><div class="grid" id="grid"></div><button class="btn ghost more" id="more">'+T('عرض المزيد')+'</button></div></section>'+
@@ -31,7 +31,7 @@ function home(){
  '<section class="lil"><div class="wrap"><div class="kick">Why Farida</div><h2>'+T('ليه فريدة؟')+'</h2><div class="trust">'+trust+'</div></div></section>'+
  '<section><div class="wrap"><div class="kick">Compare</div><h2>'+T('إحنا vs غيرنا')+'</h2><div class="sub">'+T('ليه الأوريجينال ميني أحسن من التقليد.')+'</div><div class="cmp"><div class="ch"></div><div class="ch us">'+T('فريدة')+'</div><div class="ch">'+T('التقليد')+'</div>'+cmpRows+'</div></div></section>'+
  '<section><div class="wrap"><div class="kick">FAQ</div><h2>'+T('أسئلة شائعة')+'</h2>'+faq+'</div></section>'+brands}
-function filt(cat,q){return P.filter(function(p){return (cat=='all'||p.cats.indexOf(cat)>-1)&&(!q||(p.en+' '+p.ar).toLowerCase().indexOf(q.toLowerCase())>-1)})}
+function filt(cat,q){return P.filter(function(p){return !p.hidden&&(cat=='all'||p.cats.indexOf(cat)>-1)&&(!q||(p.en+' '+p.ar).toLowerCase().indexOf(q.toLowerCase())>-1)})}
 function shop(cat0){var cat=cat0||'all',n=12,q='';
  var ch=$('#chips');ch.innerHTML=C.CATS.map(function(c){return '<button class="chip'+(c[0]==cat?' on':'')+'" data-c="'+c[0]+'">'+catName(c[0])+'</button>'}).join('');
  function draw(){var l=filt(cat,q);$('#grid').innerHTML=l.slice(0,n).map(card).join('');$('#more').style.display=l.length>n?'':'none'}
